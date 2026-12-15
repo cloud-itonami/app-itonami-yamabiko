@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yamabiko-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiYamabiko",
+  "ontologySha256": "9a7594d9f03e4103f48c9d6640a237c7fabf6915c707e59d5610c755876ffdc5",
+  "ontologyMetadataSha256": "17a8fbfd54ccdaf9b5837fa3d54a515fd3bd6fa2a02e678e0bb86ce0a8b81105",
+  "sdkTreeSha256": "08225cef2fed7e45e6c73539baf1654f6cfb492b9ea39d0ed58fb4feefee11f8",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ed061172b9d65e370b948a50085989832e6e9e3ed5ddfd8e8f757354144ca144"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f37ab91e1075ebd223a5e6f1ef808f3736b30069645f8268ba90a3ab4af585a2"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "7d9a8feca79fea5b020acf5454eee4934990353e60e4a5cded8e1c9aa803ff0d"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyTrainset.ts",
+      "sha256": "5b9d3c4a11e61fd3db6e24724ec300ef3806de826c6413605b4128b88eb5cd3e"
+    },
+    {
+      "path": "sdk/ontology/actions/completeBogieAssembly.ts",
+      "sha256": "1f0d2a05f28dbf5674eb2c3ea9f64bb3644d16dca44f8f28586d1198549a9382"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateCarbodyFabrication.ts",
+      "sha256": "33c5e68f33bab7f84de267ec7cd18089e056d3c6fc90d97205342d4f9bd1e1b3"
+    },
+    {
+      "path": "sdk/ontology/actions/passDynamicTest.ts",
+      "sha256": "b17b30ce9a36d54a43c20e23fa392293cce7468a1577a2a01238572103657fdf"
+    },
+    {
+      "path": "sdk/ontology/actions/submitHomologationApplication.ts",
+      "sha256": "4748f88f20d1f3e61ecf6eeb3fe6f962dbdc094d5b027f82d832aa1d0ffc2548"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "5879c603f1db0e0a3521279e0adf9f1fda12698aed85e6956109aab42dbbc4a4"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "11854aab8b99ad5b2b97d71cdfc3cd7d24704c89f08fc0804c3aed198f17a48d"
+    },
+    {
+      "path": "sdk/ontology/objects/BogieAssemblyRecord.ts",
+      "sha256": "83c870798354b2e578cf3315ab5a5d3c9dedd1923cabcf4f56832db763d5080f"
+    },
+    {
+      "path": "sdk/ontology/objects/CarbodyFabricationRecord.ts",
+      "sha256": "aabdae4dcc70acecb52ad5ee33c581bd2707b5d1be2612c50c16016ceacb9847"
+    },
+    {
+      "path": "sdk/ontology/objects/DynamicTestRecord.ts",
+      "sha256": "602e472963cab5ce0f323f5d7734ad1c52b041bbafed80ddf3c4f853c5691a0d"
+    },
+    {
+      "path": "sdk/ontology/objects/HomologationRecord.ts",
+      "sha256": "1085b72c26d662627c8f6510172d65ee581763900a2766381c2cd0065695d5e7"
+    },
+    {
+      "path": "sdk/ontology/objects/TractionElectricalRecord.ts",
+      "sha256": "bae63bb6225074c9a98dbd9e5e1f4196ba440499a5d9a90de3436e657ed91447"
+    },
+    {
+      "path": "sdk/ontology/objects/TrainsetManufactureRecord.ts",
+      "sha256": "0379c3d41bc46d0a99a7627006d3be02d712fc8de49fe4083cb5cecea3724e7a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
