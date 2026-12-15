@@ -1,0 +1,193 @@
+import type {
+  ActionDefinition,
+  ActionMetadata,
+  ActionParam,
+  ActionReturnTypeForOptions,
+  ApplyActionOptions,
+  ApplyBatchActionOptions,
+} from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+
+export namespace completeBogieAssembly {
+  // Represents the definition of the parameters for the action
+  export type ParamsDefinition = {
+    assemblyComplete: {
+      displayName: 'AssemblyComplete';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    assemblyStartDate: {
+      displayName: 'AssemblyStartDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    axleCount: {
+      displayName: 'AxleCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    bogieType: {
+      displayName: 'BogieType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    staticLoadTestPassed: {
+      displayName: 'StaticLoadTestPassed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    suspensionSystem: {
+      displayName: 'SuspensionSystem';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+  };
+
+  /**
+   * Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.
+   */
+  export interface Params {
+    readonly assemblyComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly assemblyStartDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly axleCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly bogieType: ActionParam.PrimitiveType<'string'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly staticLoadTestPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly suspensionSystem: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+  }
+
+  // Represents a fqn of the action
+  export interface Signatures {
+    /**
+     * Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.
+     */
+    applyAction<OP extends ApplyActionOptions>(
+      args: completeBogieAssembly.Params,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+
+    batchApplyAction<OP extends ApplyBatchActionOptions>(
+      args: ReadonlyArray<completeBogieAssembly.Params>,
+      options?: OP,
+    ): Promise<ActionReturnTypeForOptions<OP>>;
+  }
+}
+
+/**
+ * Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [assemblyComplete]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [assemblyStartDate]
+ * @param {ActionParam.PrimitiveType<"integer">} axleCount
+ * @param {ActionParam.PrimitiveType<"string">} bogieType
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [staticLoadTestPassed]
+ * @param {ActionParam.PrimitiveType<"string">} suspensionSystem
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ */
+export interface completeBogieAssembly extends ActionDefinition<completeBogieAssembly.Signatures> {
+  __DefinitionMetadata?: {
+    apiName: 'completeBogieAssembly';
+    description: 'Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.';
+    displayName: 'Complete Bogie Assembly';
+    modifiedEntities: {
+      BogieAssemblyRecord: {
+        created: true;
+        modified: false;
+      };
+    };
+    parameters: completeBogieAssembly.ParamsDefinition;
+    rid: 'ri.action.complete-bogie-assembly';
+    status: 'ACTIVE';
+    type: 'action';
+    unsanitizedApiName: 'complete-bogie-assembly';
+
+    signatures: completeBogieAssembly.Signatures;
+  };
+  apiName: 'completeBogieAssembly';
+  type: 'action';
+  unsanitizedApiName: 'complete-bogie-assembly';
+  osdkMetadata: typeof $osdkMetadata;
+}
+
+export const completeBogieAssembly: completeBogieAssembly = {
+  apiName: 'completeBogieAssembly',
+  type: 'action',
+  unsanitizedApiName: 'complete-bogie-assembly',
+  osdkMetadata: $osdkMetadata,
+};
