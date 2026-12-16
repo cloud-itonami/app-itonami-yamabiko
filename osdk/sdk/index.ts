@@ -14,7 +14,9 @@ export {
   BogieAssemblyRecord,
   CarbodyFabricationRecord,
   DynamicTestRecord,
+  RepositoryAnchor,
   HomologationRecord,
+  SekaiShushuDomain,
   TractionElectricalRecord,
   TrainsetManufactureRecord,
 } from './ontology/objects.js';

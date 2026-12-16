@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.yamabikohighspeedrailmanufacturing.ontology
+(ontology cloud.itonami.yamabikotrainsetmanufacture.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-yamabiko")
-  (:iri-base "https://itonami.cloud/ns/yamabiko-high-speed-rail-manufacturing#")
+  (:iri-base "https://itonami.cloud/ns/yamabiko-trainset-manufacture#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :yamabiko-high-speed-rail-manufacturing/TrainsetManufactureRecord
+  (class :yamabiko-trainset-manufacture/TrainsetManufactureRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yamabiko-high-speed-rail-manufacturing/DomainGovernedArtifact])
-    (:primary-key :yamabiko-high-speed-rail-manufacturing/entityId)
-    (:required [:yamabiko-high-speed-rail-manufacturing/entityId :yamabiko-high-speed-rail-manufacturing/trainsetDesignation :yamabiko-high-speed-rail-manufacturing/carCount :yamabiko-high-speed-rail-manufacturing/designSpeedKmh :yamabiko-high-speed-rail-manufacturing/manufactureStartDate :yamabiko-high-speed-rail-manufacturing/manufactureComplete :yamabiko-high-speed-rail-manufacturing/homologationStatus])
-    (:invariant "A carbody fabrication record must transition through extrusion → welding → machining → inspection stages in strict order; fabricationComplet")
-    (:meaning "State machine governing carbody fabrication lifecycle"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamabiko-trainset-manufacture/entityId)
+    (:required [:yamabiko-trainset-manufacture/entityId :yamabiko-trainset-manufacture/trainsetDesignation :yamabiko-trainset-manufacture/carCount :yamabiko-trainset-manufacture/designSpeedKmh :yamabiko-trainset-manufacture/manufactureStartDate :yamabiko-trainset-manufacture/manufactureComplete])
+    (:invariant "A trainset manufacture record cannot be certified unless all linked carbody, bogie, traction, and dynamic test records are marked complete.")
+    (:meaning "governance"))
 
-  (class :yamabiko-high-speed-rail-manufacturing/CarbodyFabricationRecord
+  (class :yamabiko-trainset-manufacture/CarbodyFabricationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yamabiko-high-speed-rail-manufacturing/DomainGovernedArtifact])
-    (:primary-key :yamabiko-high-speed-rail-manufacturing/entityId)
-    (:required [:yamabiko-high-speed-rail-manufacturing/entityId :yamabiko-high-speed-rail-manufacturing/carNumber :yamabiko-high-speed-rail-manufacturing/extrusionBatchId :yamabiko-high-speed-rail-manufacturing/weldSeamCount :yamabiko-high-speed-rail-manufacturing/fabricationStartDate :yamabiko-high-speed-rail-manufacturing/fabricationComplete :yamabiko-high-speed-rail-manufacturing/carbodyWeightKg])
-    (:invariant "A bogie assembly record must complete frame-welding before axle-mounting, and axle-mounting before suspension-integration; staticLoadTestPas")
-    (:meaning "State machine governing bogie assembly lifecycle"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamabiko-trainset-manufacture/entityId)
+    (:required [:yamabiko-trainset-manufacture/entityId :yamabiko-trainset-manufacture/carNumber :yamabiko-trainset-manufacture/extrusionBatchId :yamabiko-trainset-manufacture/weldQualityScore :yamabiko-trainset-manufacture/dimensionalToleranceMm :yamabiko-trainset-manufacture/fabricationComplete])
+    (:invariant "Carbody fabrication cannot proceed to bogie mounting unless weldQualityScore exceeds the minimum threshold and dimensionalToleranceMm is wit")
+    (:meaning "quality-gate"))
 
-  (class :yamabiko-high-speed-rail-manufacturing/BogieAssemblyRecord
+  (class :yamabiko-trainset-manufacture/BogieAssemblyRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yamabiko-high-speed-rail-manufacturing/DomainGovernedArtifact])
-    (:primary-key :yamabiko-high-speed-rail-manufacturing/entityId)
-    (:required [:yamabiko-high-speed-rail-manufacturing/entityId :yamabiko-high-speed-rail-manufacturing/bogieType :yamabiko-high-speed-rail-manufacturing/axleCount :yamabiko-high-speed-rail-manufacturing/suspensionSystem :yamabiko-high-speed-rail-manufacturing/assemblyStartDate :yamabiko-high-speed-rail-manufacturing/assemblyComplete :yamabiko-high-speed-rail-manufacturing/staticLoadTestPassed])
-    (:invariant "A dynamic test record must have testDate set before testPassed can be evaluated; testPassed requires maxAchievedSpeedKmh >= designSpeedKmh o")
-    (:meaning "State machine governing dynamic test execution"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamabiko-trainset-manufacture/entityId)
+    (:required [:yamabiko-trainset-manufacture/entityId :yamabiko-trainset-manufacture/bogieType :yamabiko-trainset-manufacture/axleCount :yamabiko-trainset-manufacture/suspensionStiffnessNperMm :yamabiko-trainset-manufacture/brakeRiggingVerified :yamabiko-trainset-manufacture/assemblyComplete])
+    (:invariant "Bogie assembly cannot be marked complete unless brakeRiggingVerified is true and suspensionStiffnessNPerMm falls within the design envelope.")
+    (:meaning "safety-gate"))
 
-  (class :yamabiko-high-speed-rail-manufacturing/TractionElectricalRecord
+  (class :yamabiko-trainset-manufacture/TractionElectricalRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yamabiko-high-speed-rail-manufacturing/DomainGovernedArtifact])
-    (:primary-key :yamabiko-high-speed-rail-manufacturing/entityId)
-    (:required [:yamabiko-high-speed-rail-manufacturing/entityId :yamabiko-high-speed-rail-manufacturing/tractionMotorCount :yamabiko-high-speed-rail-manufacturing/pantographType :yamabiko-high-speed-rail-manufacturing/mainTransformerKva :yamabiko-high-speed-rail-manufacturing/electricalIntegrationComplete :yamabiko-high-speed-rail-manufacturing/hiPotTestPassed])
-    (:invariant "A homologation record must have applicationDate set before certificationDate; certified may only be true when certificationDate is non-nil a")
-    (:meaning "State machine governing homologation process"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamabiko-trainset-manufacture/entityId)
+    (:required [:yamabiko-trainset-manufacture/entityId :yamabiko-trainset-manufacture/inverterModuleCount :yamabiko-trainset-manufacture/pantographType :yamabiko-trainset-manufacture/mainTransformerKva :yamabiko-trainset-manufacture/electricalTestPassed :yamabiko-trainset-manufacture/integrationComplete])
+    (:invariant "Dynamic test cannot be passed unless maxSpeedAchievedKmh meets design speed, brakingDistanceM is within limit, and microPressureWaveKpa is b")
+    (:meaning "performance-gate"))
 
-  (class :yamabiko-high-speed-rail-manufacturing/DynamicTestRecord
+  (class :yamabiko-trainset-manufacture/DynamicTestRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yamabiko-high-speed-rail-manufacturing/DomainGovernedArtifact])
-    (:primary-key :yamabiko-high-speed-rail-manufacturing/entityId)
-    (:required [:yamabiko-high-speed-rail-manufacturing/entityId :yamabiko-high-speed-rail-manufacturing/testTrackSection :yamabiko-high-speed-rail-manufacturing/maxAchievedSpeedKmh :yamabiko-high-speed-rail-manufacturing/emergencyBrakeDistanceM :yamabiko-high-speed-rail-manufacturing/rideQualityScore :yamabiko-high-speed-rail-manufacturing/testDate :yamabiko-high-speed-rail-manufacturing/testPassed])
-    (:invariant "manufactureComplete may only be set true when all linked carbody, bogie, traction, and dynamic test records are complete and the homologatio")
-    (:meaning "Top-level state machine orchestrating the full trainset manufacture pipeline"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamabiko-trainset-manufacture/entityId)
+    (:required [:yamabiko-trainset-manufacture/entityId :yamabiko-trainset-manufacture/testTrackSection :yamabiko-trainset-manufacture/maxSpeedAchievedKmh :yamabiko-trainset-manufacture/brakingDistanceM :yamabiko-trainset-manufacture/microPressureWaveKpa :yamabiko-trainset-manufacture/testPassed])
+    (:invariant "Homologation certification cannot be issued unless emissionsCompliant is true, acousticComplianceDb is within limit, and all upstream test r")
+    (:meaning "regulatory-gate"))
 
-  (class :yamabiko-high-speed-rail-manufacturing/HomologationRecord
+  (class :yamabiko-trainset-manufacture/HomologationRecord
     (:extends [:kotoba/Resource])
-    (:implements [:yamabiko-high-speed-rail-manufacturing/DomainGovernedArtifact])
-    (:primary-key :yamabiko-high-speed-rail-manufacturing/entityId)
-    (:required [:yamabiko-high-speed-rail-manufacturing/entityId :yamabiko-high-speed-rail-manufacturing/homologationAuthority :yamabiko-high-speed-rail-manufacturing/applicationDate :yamabiko-high-speed-rail-manufacturing/certificationDate :yamabiko-high-speed-rail-manufacturing/homologationNumber :yamabiko-high-speed-rail-manufacturing/certified :yamabiko-high-speed-rail-manufacturing/validityPeriodYears])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :yamabiko-trainset-manufacture/entityId)
+    (:required [:yamabiko-trainset-manufacture/entityId :yamabiko-trainset-manufacture/regulatoryBody :yamabiko-trainset-manufacture/typeApprovalNumber :yamabiko-trainset-manufacture/acousticComplianceDb :yamabiko-trainset-manufacture/emissionsCompliant :yamabiko-trainset-manufacture/certificationIssued])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Record of the homologation (type-approval) process for a completed trainset, bundling all attestation records and regulatory submissions."))
+    (:meaning "Record for regulatory homologation certification including safety audit, emissions/acoustic compliance, and type-approval issuance."))
 
-  (relation :yamabiko-high-speed-rail-manufacturing/trainsetContainsCarbody
-    (:from :yamabiko-high-speed-rail-manufacturing/TrainsetManufactureRecord)
-    (:to :yamabiko-high-speed-rail-manufacturing/CarbodyFabricationRecord)
-    (:foreign-key :yamabiko-high-speed-rail-manufacturing/entityId))
+  (relation :yamabiko-trainset-manufacture/trainsetContainsCarbody
+    (:from :yamabiko-trainset-manufacture/TrainsetManufactureRecord)
+    (:to :yamabiko-trainset-manufacture/CarbodyFabricationRecord)
+    (:foreign-key :yamabiko-trainset-manufacture/entityId))
 
-  (relation :yamabiko-high-speed-rail-manufacturing/trainsetContainsBogie
-    (:from :yamabiko-high-speed-rail-manufacturing/TrainsetManufactureRecord)
-    (:to :yamabiko-high-speed-rail-manufacturing/BogieAssemblyRecord)
-    (:foreign-key :yamabiko-high-speed-rail-manufacturing/entityId))
+  (relation :yamabiko-trainset-manufacture/trainsetContainsBogie
+    (:from :yamabiko-trainset-manufacture/TrainsetManufactureRecord)
+    (:to :yamabiko-trainset-manufacture/BogieAssemblyRecord)
+    (:foreign-key :yamabiko-trainset-manufacture/entityId))
 
-  (relation :yamabiko-high-speed-rail-manufacturing/trainsetContainsTraction
-    (:from :yamabiko-high-speed-rail-manufacturing/TrainsetManufactureRecord)
-    (:to :yamabiko-high-speed-rail-manufacturing/TractionElectricalRecord)
-    (:foreign-key :yamabiko-high-speed-rail-manufacturing/entityId))
+  (relation :yamabiko-trainset-manufacture/carbodyReceivesBogie
+    (:from :yamabiko-trainset-manufacture/CarbodyFabricationRecord)
+    (:to :yamabiko-trainset-manufacture/BogieAssemblyRecord)
+    (:foreign-key :yamabiko-trainset-manufacture/entityId))
 
-  (relation :yamabiko-high-speed-rail-manufacturing/trainsetSubjectToDynamicTest
-    (:from :yamabiko-high-speed-rail-manufacturing/TrainsetManufactureRecord)
-    (:to :yamabiko-high-speed-rail-manufacturing/DynamicTestRecord)
-    (:foreign-key :yamabiko-high-speed-rail-manufacturing/entityId))
+  (relation :yamabiko-trainset-manufacture/trainsetIncludesTraction
+    (:from :yamabiko-trainset-manufacture/TrainsetManufactureRecord)
+    (:to :yamabiko-trainset-manufacture/TractionElectricalRecord)
+    (:foreign-key :yamabiko-trainset-manufacture/entityId))
 
-  (relation :yamabiko-high-speed-rail-manufacturing/trainsetSubmittedForHomologation
-    (:from :yamabiko-high-speed-rail-manufacturing/TrainsetManufactureRecord)
-    (:to :yamabiko-high-speed-rail-manufacturing/HomologationRecord)
-    (:foreign-key :yamabiko-high-speed-rail-manufacturing/entityId))
+  (relation :yamabiko-trainset-manufacture/trainsetSubjectToDynamicTest
+    (:from :yamabiko-trainset-manufacture/TrainsetManufactureRecord)
+    (:to :yamabiko-trainset-manufacture/DynamicTestRecord)
+    (:foreign-key :yamabiko-trainset-manufacture/entityId))
 
-  (action :yamabiko-high-speed-rail-manufacturing/initiate-carbody-fabrication
-    (:target :yamabiko-high-speed-rail-manufacturing/CarbodyFabricationRecord)
+  (cross-relation :yamabiko-trainset-manufacture/yamabikoTrainsetManufactureToRepositoryAnchor
+    (:from :yamabiko-trainset-manufacture/TrainsetManufactureRecord)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :yamabiko-trainset-manufacture/repositoryAnchorId))
+
+  (cross-relation :yamabiko-trainset-manufacture/yamabikoTrainsetManufactureToCanonicalParent
+    (:from :yamabiko-trainset-manufacture/TrainsetManufactureRecord)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :yamabiko-trainset-manufacture/canonicalTargetId))
+
+  (action :yamabiko-trainset-manufacture/initiate-carbody-fabrication
+    (:target :yamabiko-trainset-manufacture/CarbodyFabricationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new carbody fabrication record and sets fabricationStartDate, linking it to the parent trainset."))
+    (:meaning "Creates a new carbody fabrication record and transitions the cell state machine to FABRICATING."))
 
-  (action :yamabiko-high-speed-rail-manufacturing/complete-bogie-assembly
-    (:target :yamabiko-high-speed-rail-manufacturing/BogieAssemblyRecord)
+  (action :yamabiko-trainset-manufacture/complete-bogie-assembly
+    (:target :yamabiko-trainset-manufacture/BogieAssemblyRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified."))
+    (:meaning "Marks bogie assembly as complete after brake rigging verification and suspension tuning."))
 
-  (action :yamabiko-high-speed-rail-manufacturing/pass-dynamic-test
-    (:target :yamabiko-high-speed-rail-manufacturing/DynamicTestRecord)
+  (action :yamabiko-trainset-manufacture/pass-dynamic-test
+    (:target :yamabiko-trainset-manufacture/DynamicTestRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records the results of a dynamic test run and marks the test as passed when all speed, braking, and ride-quality thresholds are met."))
+    (:meaning "Records successful completion of dynamic testing including speed, braking, and micro-pressure wave thresholds."))
 
-  (action :yamabiko-high-speed-rail-manufacturing/submit-homologation-application
-    (:target :yamabiko-high-speed-rail-manufacturing/HomologationRecord)
+  (action :yamabiko-trainset-manufacture/submit-homologation-application
+    (:target :yamabiko-trainset-manufacture/HomologationRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a homologation record and sets the applicationDate, bundling all required attestation records for regulatory submission."))
+    (:meaning "Submits the complete trainset package for regulatory type-approval review."))
 
-  (action :yamabiko-high-speed-rail-manufacturing/certify-trainset
-    (:target :yamabiko-high-speed-rail-manufacturing/TrainsetManufactureRecord)
+  (action :yamabiko-trainset-manufacture/certify-trainset
+    (:target :yamabiko-trainset-manufacture/TrainsetManufactureRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks the trainset manufacture record as complete and updates homologationStatus to certified once all stages and tests are verified."))
+    (:meaning "Issues final certification marking the trainset as homologated and ready for revenue service."))
 
 )

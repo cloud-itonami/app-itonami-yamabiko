@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace passDynamicTest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    brakingDistanceM: {
+      displayName: 'BrakingDistanceM';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +34,6 @@ export namespace passDynamicTest {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    emergencyBrakeDistanceM: {
-      displayName: 'EmergencyBrakeDistanceM';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,23 +53,29 @@ export namespace passDynamicTest {
       nullable: false;
       type: 'string';
     };
-    maxAchievedSpeedKmh: {
-      displayName: 'MaxAchievedSpeedKmh';
+    maxSpeedAchievedKmh: {
+      displayName: 'MaxSpeedAchievedKmh';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    rideQualityScore: {
-      displayName: 'RideQualityScore';
+    microPressureWaveKpa: {
+      displayName: 'MicroPressureWaveKpa';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    testDate: {
-      displayName: 'TestDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     testPassed: {
       displayName: 'TestPassed';
@@ -92,14 +104,16 @@ export namespace passDynamicTest {
   };
 
   /**
-   * Records the results of a dynamic test run and marks the test as passed when all speed, braking, and ride-quality thresholds are met.
+   * Records successful completion of dynamic testing including speed, braking, and micro-pressure wave thresholds.
    */
   export interface Params {
+    readonly brakingDistanceM: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly emergencyBrakeDistanceM: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -107,11 +121,13 @@ export namespace passDynamicTest {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly maxAchievedSpeedKmh: ActionParam.PrimitiveType<'double'>;
+    readonly maxSpeedAchievedKmh: ActionParam.PrimitiveType<'double'>;
 
-    readonly rideQualityScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly microPressureWaveKpa?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly testDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly testPassed?: ActionParam.PrimitiveType<'boolean'> | null;
 
@@ -125,7 +141,7 @@ export namespace passDynamicTest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the results of a dynamic test run and marks the test as passed when all speed, braking, and ride-quality thresholds are met.
+     * Records successful completion of dynamic testing including speed, braking, and micro-pressure wave thresholds.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: passDynamicTest.Params,
@@ -140,21 +156,23 @@ export namespace passDynamicTest {
 }
 
 /**
- * Records the results of a dynamic test run and marks the test as passed when all speed, braking, and ride-quality thresholds are met.
+ * Records successful completion of dynamic testing including speed, braking, and micro-pressure wave thresholds.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} brakingDistanceM
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"double">} emergencyBrakeDistanceM
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} maxAchievedSpeedKmh
- * @param {ActionParam.PrimitiveType<"double">} [rideQualityScore]
- * @param {ActionParam.PrimitiveType<"timestamp">} [testDate]
+ * @param {ActionParam.PrimitiveType<"double">} maxSpeedAchievedKmh
+ * @param {ActionParam.PrimitiveType<"double">} [microPressureWaveKpa]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"boolean">} [testPassed]
  * @param {ActionParam.PrimitiveType<"string">} testTrackSection
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -163,7 +181,7 @@ export namespace passDynamicTest {
 export interface passDynamicTest extends ActionDefinition<passDynamicTest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'passDynamicTest';
-    description: 'Records the results of a dynamic test run and marks the test as passed when all speed, braking, and ride-quality thresholds are met.';
+    description: 'Records successful completion of dynamic testing including speed, braking, and micro-pressure wave thresholds.';
     displayName: 'Pass Dynamic Test';
     modifiedEntities: {
       DynamicTestRecord: {

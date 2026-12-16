@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateCarbodyFabrication {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    carbodyWeightKg: {
-      displayName: 'CarbodyWeightKg';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
     carNumber: {
       displayName: 'CarNumber';
@@ -28,6 +28,12 @@ export namespace initiateCarbodyFabrication {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dimensionalToleranceMm: {
+      displayName: 'DimensionalToleranceMm';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,16 +65,22 @@ export namespace initiateCarbodyFabrication {
       nullable: true;
       type: 'boolean';
     };
-    fabricationStartDate: {
-      displayName: 'FabricationStartDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,23 +95,25 @@ export namespace initiateCarbodyFabrication {
       nullable: false;
       type: 'string';
     };
-    weldSeamCount: {
-      displayName: 'WeldSeamCount';
+    weldQualityScore: {
+      displayName: 'WeldQualityScore';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
   };
 
   /**
-   * Creates a new carbody fabrication record and sets fabricationStartDate, linking it to the parent trainset.
+   * Creates a new carbody fabrication record and transitions the cell state machine to FABRICATING.
    */
   export interface Params {
-    readonly carbodyWeightKg?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly carNumber: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dimensionalToleranceMm?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -111,21 +125,23 @@ export namespace initiateCarbodyFabrication {
 
     readonly fabricationComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly fabricationStartDate?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly weldSeamCount: ActionParam.PrimitiveType<'integer'>;
+    readonly weldQualityScore: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new carbody fabrication record and sets fabricationStartDate, linking it to the parent trainset.
+     * Creates a new carbody fabrication record and transitions the cell state machine to FABRICATING.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateCarbodyFabrication.Params,
@@ -140,30 +156,32 @@ export namespace initiateCarbodyFabrication {
 }
 
 /**
- * Creates a new carbody fabrication record and sets fabricationStartDate, linking it to the parent trainset.
+ * Creates a new carbody fabrication record and transitions the cell state machine to FABRICATING.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [carbodyWeightKg]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} carNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"double">} [dimensionalToleranceMm]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} extrusionBatchId
  * @param {ActionParam.PrimitiveType<"boolean">} [fabricationComplete]
- * @param {ActionParam.PrimitiveType<"timestamp">} [fabricationStartDate]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} weldSeamCount
+ * @param {ActionParam.PrimitiveType<"double">} weldQualityScore
  */
 export interface initiateCarbodyFabrication extends ActionDefinition<initiateCarbodyFabrication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateCarbodyFabrication';
-    description: 'Creates a new carbody fabrication record and sets fabricationStartDate, linking it to the parent trainset.';
+    description: 'Creates a new carbody fabrication record and transitions the cell state machine to FABRICATING.';
     displayName: 'Initiate Carbody Fabrication';
     modifiedEntities: {
       CarbodyFabricationRecord: {

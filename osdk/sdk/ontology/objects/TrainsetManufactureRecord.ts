@@ -5,7 +5,8 @@ import type { CarbodyFabricationRecord } from './CarbodyFabricationRecord.js';
 import type { BogieAssemblyRecord } from './BogieAssemblyRecord.js';
 import type { TractionElectricalRecord } from './TractionElectricalRecord.js';
 import type { DynamicTestRecord } from './DynamicTestRecord.js';
-import type { HomologationRecord } from './HomologationRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,6 +22,7 @@ import type {
 
 export namespace TrainsetManufactureRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'carCount'
     | 'createdAt'
     | 'designSpeedKmh'
@@ -28,22 +30,30 @@ export namespace TrainsetManufactureRecord {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'homologationStatus'
     | 'manufactureComplete'
     | 'manufactureStartDate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'trainsetDesignation'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly bogieRecords: BogieAssemblyRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly carbodyRecords: CarbodyFabricationRecord.ObjectSet;
     readonly dynamicTestRecords: DynamicTestRecord.ObjectSet;
-    readonly homologationRecords: HomologationRecord.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly tractionRecords: TractionElectricalRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,12 +99,6 @@ export namespace TrainsetManufactureRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HomologationStatus'
-     */
-    readonly homologationStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ManufactureComplete'
      */
     readonly manufactureComplete: $PropType['boolean'] | undefined;
@@ -104,6 +108,18 @@ export namespace TrainsetManufactureRecord {
      *   display name: 'ManufactureStartDate'
      */
     readonly manufactureStartDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -152,7 +168,7 @@ export interface TrainsetManufactureRecord extends $ObjectTypeDefinition {
     strictProps: TrainsetManufactureRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TrainsetManufactureRecord';
-    description: 'Top-level record representing a complete high-speed rail trainset being manufactured, tracking its lifecycle from carbody fabrication through homologation.';
+    description: 'Top-level record tracking end-to-end manufacture of a Shinkansen-class trainset from carbody through homologation.';
     displayName: 'Trainset Manufacture Record';
     icon: {
       type: 'blueprint';
@@ -161,22 +177,29 @@ export interface TrainsetManufactureRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       bogieRecords: $ObjectMetadata.Link<BogieAssemblyRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       carbodyRecords: $ObjectMetadata.Link<CarbodyFabricationRecord, true>;
       dynamicTestRecords: $ObjectMetadata.Link<DynamicTestRecord, true>;
-      homologationRecords: $ObjectMetadata.Link<HomologationRecord, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       tractionRecords: $ObjectMetadata.Link<TractionElectricalRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,12 +245,6 @@ export interface TrainsetManufactureRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HomologationStatus'
-       */
-      homologationStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ManufactureComplete'
        */
       manufactureComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -237,6 +254,18 @@ export interface TrainsetManufactureRecord extends $ObjectTypeDefinition {
        *   display name: 'ManufactureStartDate'
        */
       manufactureStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

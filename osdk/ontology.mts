@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-yamabiko under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objTrainsetManufactureRecord = defineObject({
   apiName: "TrainsetManufactureRecord",
   displayName: "Trainset Manufacture Record",
   pluralDisplayName: "Trainset Manufacture Records",
-  description: "Top-level record representing a complete high-speed rail trainset being manufactured, tracking its lifecycle from carbody fabrication through homologation.",
+  description: "Top-level record tracking end-to-end manufacture of a Shinkansen-class trainset from carbody through homologation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -95,11 +139,13 @@ export const objTrainsetManufactureRecord = defineObject({
     designSpeedKmh: dbl(),
     manufactureStartDate: ts(),
     manufactureComplete: bool(),
-    homologationStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,7 +155,7 @@ export const objCarbodyFabricationRecord = defineObject({
   apiName: "CarbodyFabricationRecord",
   displayName: "Carbody Fabrication Record",
   pluralDisplayName: "Carbody Fabrication Records",
-  description: "Record tracking the fabrication of a friction-stir-welded extruded-aluminum carbody section for a trainset.",
+  description: "Record for friction-stir-welded extruded-aluminum carbody fabrication including weld quality and dimensional tolerances.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -117,14 +163,16 @@ export const objCarbodyFabricationRecord = defineObject({
     entityId: str(),
     carNumber: int(),
     extrusionBatchId: str(),
-    weldSeamCount: int(),
-    fabricationStartDate: ts(),
+    weldQualityScore: dbl(),
+    dimensionalToleranceMm: dbl(),
     fabricationComplete: bool(),
-    carbodyWeightKg: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -134,7 +182,7 @@ export const objBogieAssemblyRecord = defineObject({
   apiName: "BogieAssemblyRecord",
   displayName: "Bogie Assembly Record",
   pluralDisplayName: "Bogie Assembly Records",
-  description: "Record tracking the modular bogie assembly process including frame welding, axle mounting, and suspension integration.",
+  description: "Record for modular bogie assembly including axle box, primary/secondary suspension, and brake rigging integration.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -142,14 +190,16 @@ export const objBogieAssemblyRecord = defineObject({
     entityId: str(),
     bogieType: str(),
     axleCount: int(),
-    suspensionSystem: str(),
-    assemblyStartDate: ts(),
+    suspensionStiffnessNperMm: dbl(),
+    brakeRiggingVerified: bool(),
     assemblyComplete: bool(),
-    staticLoadTestPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -159,21 +209,24 @@ export const objTractionElectricalRecord = defineObject({
   apiName: "TractionElectricalRecord",
   displayName: "Traction Electrical Record",
   pluralDisplayName: "Traction Electrical Records",
-  description: "Record tracking the traction and electrical system integration including pantograph, main transformer, traction converters, and auxiliary equipment.",
+  description: "Record for traction and electrical system integration including pantograph, main transformer, and inverter assembly.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    tractionMotorCount: int(),
+    inverterModuleCount: int(),
     pantographType: str(),
     mainTransformerKva: dbl(),
-    electricalIntegrationComplete: bool(),
-    hiPotTestPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    electricalTestPassed: bool(),
+    integrationComplete: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -183,22 +236,24 @@ export const objDynamicTestRecord = defineObject({
   apiName: "DynamicTestRecord",
   displayName: "Dynamic Test Record",
   pluralDisplayName: "Dynamic Test Records",
-  description: "Record of dynamic testing performed on a completed trainset including speed runs, braking tests, and ride-quality evaluation.",
+  description: "Record for dynamic testing including running stability, braking distance, and tunnel micro-pressure wave measurement.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     testTrackSection: str(),
-    maxAchievedSpeedKmh: dbl(),
-    emergencyBrakeDistanceM: dbl(),
-    rideQualityScore: dbl(),
-    testDate: ts(),
+    maxSpeedAchievedKmh: dbl(),
+    brakingDistanceM: dbl(),
+    microPressureWaveKpa: dbl(),
     testPassed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,22 +263,24 @@ export const objHomologationRecord = defineObject({
   apiName: "HomologationRecord",
   displayName: "Homologation Record",
   pluralDisplayName: "Homologation Records",
-  description: "Record of the homologation (type-approval) process for a completed trainset, bundling all attestation records and regulatory submissions.",
+  description: "Record for regulatory homologation certification including safety audit, emissions/acoustic compliance, and type-approval issuance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    homologationAuthority: str(),
-    applicationDate: ts(),
-    certificationDate: ts(),
-    homologationNumber: str(),
-    certified: bool(),
-    validityPeriodYears: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    regulatoryBody: str(),
+    typeApprovalNumber: str(),
+    acousticComplianceDb: dbl(),
+    emissionsCompliant: bool(),
+    certificationIssued: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -243,9 +300,9 @@ export const linkTrainsetContainsCarbody = defineLink({
   toMany: {
     object: objCarbodyFabricationRecord,
     metadata: {
-      apiName: "parentTrainset",
-      displayName: "parentTrainset",
-      pluralDisplayName: "parentTrainset",
+      apiName: "trainsetRecord",
+      displayName: "trainsetRecord",
+      pluralDisplayName: "trainsetRecord",
       visibility: "NORMAL",
     },
   },
@@ -266,17 +323,40 @@ export const linkTrainsetContainsBogie = defineLink({
   toMany: {
     object: objBogieAssemblyRecord,
     metadata: {
-      apiName: "parentTrainset",
-      displayName: "parentTrainset",
-      pluralDisplayName: "parentTrainset",
+      apiName: "trainsetRecord",
+      displayName: "trainsetRecord",
+      pluralDisplayName: "trainsetRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTrainsetContainsTraction = defineLink({
-  apiName: "trainsetContainsTraction",
+export const linkCarbodyReceivesBogie = defineLink({
+  apiName: "carbodyReceivesBogie",
+  one: {
+    object: objCarbodyFabricationRecord,
+    metadata: {
+      apiName: "mountedBogies",
+      displayName: "mountedBogies",
+      pluralDisplayName: "mountedBogies",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBogieAssemblyRecord,
+    metadata: {
+      apiName: "carbodyRecord",
+      displayName: "carbodyRecord",
+      pluralDisplayName: "carbodyRecord",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTrainsetIncludesTraction = defineLink({
+  apiName: "trainsetIncludesTraction",
   one: {
     object: objTrainsetManufactureRecord,
     metadata: {
@@ -289,9 +369,9 @@ export const linkTrainsetContainsTraction = defineLink({
   toMany: {
     object: objTractionElectricalRecord,
     metadata: {
-      apiName: "parentTrainset",
-      displayName: "parentTrainset",
-      pluralDisplayName: "parentTrainset",
+      apiName: "trainsetRecord",
+      displayName: "trainsetRecord",
+      pluralDisplayName: "trainsetRecord",
       visibility: "NORMAL",
     },
   },
@@ -312,49 +392,72 @@ export const linkTrainsetSubjectToDynamicTest = defineLink({
   toMany: {
     object: objDynamicTestRecord,
     metadata: {
-      apiName: "parentTrainset",
-      displayName: "parentTrainset",
-      pluralDisplayName: "parentTrainset",
+      apiName: "trainsetRecord",
+      displayName: "trainsetRecord",
+      pluralDisplayName: "trainsetRecord",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTrainsetSubmittedForHomologation = defineLink({
-  apiName: "trainsetSubmittedForHomologation",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "yamabikoTrainsetManufactureToRepositoryAnchor",
   one: {
-    object: objTrainsetManufactureRecord,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "homologationRecords",
-      displayName: "homologationRecords",
-      pluralDisplayName: "homologationRecords",
+      apiName: "yamabikoTrainsetManufactureGovernedRecords",
+      displayName: "yamabikoTrainsetManufactureGovernedRecords",
+      pluralDisplayName: "yamabikoTrainsetManufactureGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objHomologationRecord,
+    object: objTrainsetManufactureRecord,
     metadata: {
-      apiName: "parentTrainset",
-      displayName: "parentTrainset",
-      pluralDisplayName: "parentTrainset",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "yamabikoTrainsetManufactureToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "yamabikoTrainsetManufactureDomainItems",
+      displayName: "yamabikoTrainsetManufactureDomainItems",
+      pluralDisplayName: "yamabikoTrainsetManufactureDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTrainsetManufactureRecord,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionInitiateCarbodyFabrication = defineCreateObjectAction({
   objectType: objCarbodyFabricationRecord,
   apiName: "initiate-carbody-fabrication",
   displayName: "Initiate Carbody Fabrication",
-  description: "Creates a new carbody fabrication record and sets fabricationStartDate, linking it to the parent trainset.",
+  description: "Creates a new carbody fabrication record and transitions the cell state machine to FABRICATING.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     carNumber: reqInt(),
     extrusionBatchId: reqStr(),
-    weldSeamCount: reqInt(),
+    weldQualityScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,13 +470,13 @@ export const actionCompleteBogieAssembly = defineCreateObjectAction({
   objectType: objBogieAssemblyRecord,
   apiName: "complete-bogie-assembly",
   displayName: "Complete Bogie Assembly",
-  description: "Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.",
+  description: "Marks bogie assembly as complete after brake rigging verification and suspension tuning.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     bogieType: reqStr(),
     axleCount: reqInt(),
-    suspensionSystem: reqStr(),
+    suspensionStiffnessNperMm: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,13 +489,13 @@ export const actionPassDynamicTest = defineCreateObjectAction({
   objectType: objDynamicTestRecord,
   apiName: "pass-dynamic-test",
   displayName: "Pass Dynamic Test",
-  description: "Records the results of a dynamic test run and marks the test as passed when all speed, braking, and ride-quality thresholds are met.",
+  description: "Records successful completion of dynamic testing including speed, braking, and micro-pressure wave thresholds.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     testTrackSection: reqStr(),
-    maxAchievedSpeedKmh: reqDbl(),
-    emergencyBrakeDistanceM: reqDbl(),
+    maxSpeedAchievedKmh: reqDbl(),
+    brakingDistanceM: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -405,13 +508,13 @@ export const actionSubmitHomologationApplication = defineCreateObjectAction({
   objectType: objHomologationRecord,
   apiName: "submit-homologation-application",
   displayName: "Submit Homologation Application",
-  description: "Creates a homologation record and sets the applicationDate, bundling all required attestation records for regulatory submission.",
+  description: "Submits the complete trainset package for regulatory type-approval review.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    homologationAuthority: reqStr(),
-    applicationDate: reqTs(),
-    certificationDate: reqTs(),
+    regulatoryBody: reqStr(),
+    typeApprovalNumber: reqStr(),
+    acousticComplianceDb: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,7 +527,7 @@ export const actionCertifyTrainset = defineCreateObjectAction({
   objectType: objTrainsetManufactureRecord,
   apiName: "certify-trainset",
   displayName: "Certify Trainset",
-  description: "Marks the trainset manufacture record as complete and updates homologationStatus to certified once all stages and tests are verified.",
+  description: "Issues final certification marking the trainset as homologated and ready for revenue service.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),

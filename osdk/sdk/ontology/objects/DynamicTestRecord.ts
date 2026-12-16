@@ -17,25 +17,39 @@ import type {
 
 export namespace DynamicTestRecord {
   export type PropertyKeys =
+    | 'brakingDistanceM'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'emergencyBrakeDistanceM'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'maxAchievedSpeedKmh'
-    | 'rideQualityScore'
-    | 'testDate'
+    | 'maxSpeedAchievedKmh'
+    | 'microPressureWaveKpa'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'testPassed'
     | 'testTrackSection'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentTrainset: $SingleLinkAccessor<TrainsetManufactureRecord>;
+    readonly trainsetRecord: $SingleLinkAccessor<TrainsetManufactureRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'BrakingDistanceM'
+     */
+    readonly brakingDistanceM: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -48,12 +62,6 @@ export namespace DynamicTestRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EmergencyBrakeDistanceM'
-     */
-    readonly emergencyBrakeDistanceM: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +83,27 @@ export namespace DynamicTestRecord {
     /**
      *   property status: active
      *
-     *   display name: 'MaxAchievedSpeedKmh'
+     *   display name: 'MaxSpeedAchievedKmh'
      */
-    readonly maxAchievedSpeedKmh: $PropType['double'] | undefined;
+    readonly maxSpeedAchievedKmh: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RideQualityScore'
+     *   display name: 'MicroPressureWaveKpa'
      */
-    readonly rideQualityScore: $PropType['double'] | undefined;
+    readonly microPressureWaveKpa: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TestDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly testDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface DynamicTestRecord extends $ObjectTypeDefinition {
     strictProps: DynamicTestRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DynamicTestRecord';
-    description: 'Record of dynamic testing performed on a completed trainset including speed runs, braking tests, and ride-quality evaluation.';
+    description: 'Record for dynamic testing including running stability, braking distance, and tunnel micro-pressure wave measurement.';
     displayName: 'Dynamic Test Record';
     icon: {
       type: 'blueprint';
@@ -153,18 +167,30 @@ export interface DynamicTestRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentTrainset: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
+      trainsetRecord: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'BrakingDistanceM'
+       */
+      brakingDistanceM: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,12 +203,6 @@ export interface DynamicTestRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EmergencyBrakeDistanceM'
-       */
-      emergencyBrakeDistanceM: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,21 +224,27 @@ export interface DynamicTestRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaxAchievedSpeedKmh'
+       *   display name: 'MaxSpeedAchievedKmh'
        */
-      maxAchievedSpeedKmh: $PropertyDef<'double', 'nullable', 'single'>;
+      maxSpeedAchievedKmh: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RideQualityScore'
+       *   display name: 'MicroPressureWaveKpa'
        */
-      rideQualityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      microPressureWaveKpa: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TestDate'
+       *   display name: 'OntologyVerificationState'
        */
-      testDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

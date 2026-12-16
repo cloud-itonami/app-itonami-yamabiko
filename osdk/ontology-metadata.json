@@ -2,7 +2,7 @@
   "actionTypes": {
     "certify-trainset": {
       "apiName": "certify-trainset",
-      "description": "Marks the trainset manufacture record as complete and updates homologationStatus to certified once all stages and tests are verified.",
+      "description": "Issues final certification marking the trainset as homologated and ready for revenue service.",
       "displayName": "Certify Trainset",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "carCount": {
           "dataType": {
             "type": "integer"
@@ -118,15 +127,6 @@
             }
           }
         },
-        "homologationStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "HomologationStatus",
-          "required": false,
-          "typeClasses": []
-        },
         "manufactureComplete": {
           "dataType": {
             "type": "boolean"
@@ -142,6 +142,24 @@
           },
           "description": "",
           "displayName": "ManufactureStartDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "complete-bogie-assembly": {
       "apiName": "complete-bogie-assembly",
-      "description": "Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.",
+      "description": "Marks bogie assembly as complete after brake rigging verification and suspension tuning.",
       "displayName": "Complete Bogie Assembly",
       "operations": [
         {
@@ -193,15 +211,6 @@
           },
           "description": "",
           "displayName": "AssemblyComplete",
-          "required": false,
-          "typeClasses": []
-        },
-        "assemblyStartDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AssemblyStartDate",
           "required": false,
           "typeClasses": []
         },
@@ -221,6 +230,24 @@
           "description": "",
           "displayName": "BogieType",
           "required": true,
+          "typeClasses": []
+        },
+        "brakeRiggingVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "BrakeRiggingVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -312,21 +339,30 @@
             }
           }
         },
-        "staticLoadTestPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "StaticLoadTestPassed",
-          "required": false,
-          "typeClasses": []
-        },
-        "suspensionSystem": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SuspensionSystem",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "suspensionStiffnessNperMm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SuspensionStiffnessNperMm",
           "required": true,
           "typeClasses": []
         },
@@ -354,7 +390,7 @@
     },
     "initiate-carbody-fabrication": {
       "apiName": "initiate-carbody-fabrication",
-      "description": "Creates a new carbody fabrication record and sets fabricationStartDate, linking it to the parent trainset.",
+      "description": "Creates a new carbody fabrication record and transitions the cell state machine to FABRICATING.",
       "displayName": "Initiate Carbody Fabrication",
       "operations": [
         {
@@ -363,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "carNumber": {
           "dataType": {
             "type": "integer"
@@ -372,15 +417,6 @@
           "required": true,
           "typeClasses": []
         },
-        "carbodyWeightKg": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CarbodyWeightKg",
-          "required": false,
-          "typeClasses": []
-        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -388,6 +424,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dimensionalToleranceMm": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DimensionalToleranceMm",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -453,15 +498,6 @@
           "required": false,
           "typeClasses": []
         },
-        "fabricationStartDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "FabricationStartDate",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -497,6 +533,24 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -515,12 +569,12 @@
           "required": true,
           "typeClasses": []
         },
-        "weldSeamCount": {
+        "weldQualityScore": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "WeldSeamCount",
+          "displayName": "WeldQualityScore",
           "required": true,
           "typeClasses": []
         }
@@ -530,7 +584,7 @@
     },
     "pass-dynamic-test": {
       "apiName": "pass-dynamic-test",
-      "description": "Records the results of a dynamic test run and marks the test as passed when all speed, braking, and ride-quality thresholds are met.",
+      "description": "Records successful completion of dynamic testing including speed, braking, and micro-pressure wave thresholds.",
       "displayName": "Pass Dynamic Test",
       "operations": [
         {
@@ -539,6 +593,24 @@
         }
       ],
       "parameters": {
+        "brakingDistanceM": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "BrakingDistanceM",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -554,15 +626,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "emergencyBrakeDistanceM": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EmergencyBrakeDistanceM",
           "required": true,
           "typeClasses": []
         },
@@ -637,30 +700,39 @@
             }
           }
         },
-        "maxAchievedSpeedKmh": {
+        "maxSpeedAchievedKmh": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MaxAchievedSpeedKmh",
+          "displayName": "MaxSpeedAchievedKmh",
           "required": true,
           "typeClasses": []
         },
-        "rideQualityScore": {
+        "microPressureWaveKpa": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "RideQualityScore",
+          "displayName": "MicroPressureWaveKpa",
           "required": false,
           "typeClasses": []
         },
-        "testDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TestDate",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -706,7 +778,7 @@
     },
     "submit-homologation-application": {
       "apiName": "submit-homologation-application",
-      "description": "Creates a homologation record and sets the applicationDate, bundling all required attestation records for regulatory submission.",
+      "description": "Submits the complete trainset package for regulatory type-approval review.",
       "displayName": "Submit Homologation Application",
       "operations": [
         {
@@ -715,30 +787,30 @@
         }
       ],
       "parameters": {
-        "applicationDate": {
+        "acousticComplianceDb": {
           "dataType": {
-            "type": "timestamp"
+            "type": "double"
           },
           "description": "",
-          "displayName": "ApplicationDate",
+          "displayName": "AcousticComplianceDb",
           "required": true,
           "typeClasses": []
         },
-        "certificationDate": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CertificationDate",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "certified": {
+        "certificationIssued": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Certified",
+          "displayName": "CertificationIssued",
           "required": false,
           "typeClasses": []
         },
@@ -758,6 +830,15 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
+          "typeClasses": []
+        },
+        "emissionsCompliant": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EmissionsCompliant",
+          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -831,22 +912,40 @@
             }
           }
         },
-        "homologationAuthority": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HomologationAuthority",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "regulatoryBody": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegulatoryBody",
           "required": true,
           "typeClasses": []
         },
-        "homologationNumber": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HomologationNumber",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "typeApprovalNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TypeApprovalNumber",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -866,15 +965,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "validityPeriodYears": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ValidityPeriodYears",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.submit-homologation-application",
@@ -883,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-yamabiko under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BogieAssemblyRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,12 +1084,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentTrainset",
+          "apiName": "trainsetRecord",
           "cardinality": "ONE",
-          "displayName": "parentTrainset",
+          "displayName": "trainsetRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-contains-bogie.BogieAssemblyRecord",
           "objectTypeApiName": "TrainsetManufactureRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "carbodyRecord",
+          "cardinality": "ONE",
+          "displayName": "carbodyRecord",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CarbodyFabricationRecord.carbody-receives-bogie.BogieAssemblyRecord",
+          "objectTypeApiName": "CarbodyFabricationRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1015,7 +1106,7 @@
         "aliases": [],
         "apiName": "BogieAssemblyRecord",
         "datasources": [],
-        "description": "Record tracking the modular bogie assembly process including frame welding, axle mounting, and suspension integration.",
+        "description": "Record for modular bogie assembly including axle box, primary/secondary suspension, and brake rigging integration.",
         "displayName": "Bogie Assembly Record",
         "icon": {
           "color": "#2D72D2",
@@ -1031,18 +1122,6 @@
             },
             "displayName": "AssemblyComplete",
             "rid": "ri.BogieAssemblyRecord.assemblyComplete",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "assemblyStartDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AssemblyStartDate",
-            "rid": "ri.BogieAssemblyRecord.assemblyStartDate",
             "status": {
               "type": "active"
             },
@@ -1067,6 +1146,30 @@
             },
             "displayName": "BogieType",
             "rid": "ri.BogieAssemblyRecord.bogieType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "brakeRiggingVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "BrakeRiggingVerified",
+            "rid": "ri.BogieAssemblyRecord.brakeRiggingVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BogieAssemblyRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1133,24 +1236,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "staticLoadTestPassed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "StaticLoadTestPassed",
-            "rid": "ri.BogieAssemblyRecord.staticLoadTestPassed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BogieAssemblyRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "suspensionSystem": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SuspensionSystem",
-            "rid": "ri.BogieAssemblyRecord.suspensionSystem",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BogieAssemblyRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "suspensionStiffnessNperMm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SuspensionStiffnessNperMm",
+            "rid": "ri.BogieAssemblyRecord.suspensionStiffnessNperMm",
             "status": {
               "type": "active"
             },
@@ -1191,7 +1306,7 @@
     "CarbodyFabricationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1200,12 +1315,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentTrainset",
+          "apiName": "trainsetRecord",
           "cardinality": "ONE",
-          "displayName": "parentTrainset",
+          "displayName": "trainsetRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-contains-carbody.CarbodyFabricationRecord",
           "objectTypeApiName": "TrainsetManufactureRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "mountedBogies",
+          "cardinality": "MANY",
+          "displayName": "mountedBogies",
+          "linkTypeRid": "ri.CarbodyFabricationRecord.carbody-receives-bogie.BogieAssemblyRecord",
+          "objectTypeApiName": "BogieAssemblyRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1213,7 +1336,7 @@
         "aliases": [],
         "apiName": "CarbodyFabricationRecord",
         "datasources": [],
-        "description": "Record tracking the fabrication of a friction-stir-welded extruded-aluminum carbody section for a trainset.",
+        "description": "Record for friction-stir-welded extruded-aluminum carbody fabrication including weld quality and dimensional tolerances.",
         "displayName": "Carbody Fabrication Record",
         "icon": {
           "color": "#2D72D2",
@@ -1223,6 +1346,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CarbodyFabricationRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "carNumber": {
             "dataType": {
               "type": "integer"
@@ -1235,24 +1370,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "carbodyWeightKg": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "CarbodyWeightKg",
-            "rid": "ri.CarbodyFabricationRecord.carbodyWeightKg",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.CarbodyFabricationRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dimensionalToleranceMm": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DimensionalToleranceMm",
+            "rid": "ri.CarbodyFabricationRecord.dimensionalToleranceMm",
             "status": {
               "type": "active"
             },
@@ -1319,24 +1454,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fabricationStartDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FabricationStartDate",
-            "rid": "ri.CarbodyFabricationRecord.fabricationStartDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.CarbodyFabricationRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CarbodyFabricationRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CarbodyFabricationRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1367,12 +1514,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "weldSeamCount": {
+          "weldQualityScore": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "WeldSeamCount",
-            "rid": "ri.CarbodyFabricationRecord.weldSeamCount",
+            "displayName": "WeldQualityScore",
+            "rid": "ri.CarbodyFabricationRecord.weldQualityScore",
             "status": {
               "type": "active"
             },
@@ -1389,7 +1536,7 @@
     "DynamicTestRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1398,9 +1545,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentTrainset",
+          "apiName": "trainsetRecord",
           "cardinality": "ONE",
-          "displayName": "parentTrainset",
+          "displayName": "trainsetRecord",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-subject-to-dynamic-test.DynamicTestRecord",
           "objectTypeApiName": "TrainsetManufactureRecord",
@@ -1411,7 +1558,7 @@
         "aliases": [],
         "apiName": "DynamicTestRecord",
         "datasources": [],
-        "description": "Record of dynamic testing performed on a completed trainset including speed runs, braking tests, and ride-quality evaluation.",
+        "description": "Record for dynamic testing including running stability, braking distance, and tunnel micro-pressure wave measurement.",
         "displayName": "Dynamic Test Record",
         "icon": {
           "color": "#2D72D2",
@@ -1421,6 +1568,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "brakingDistanceM": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "BrakingDistanceM",
+            "rid": "ri.DynamicTestRecord.brakingDistanceM",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DynamicTestRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1439,18 +1610,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.DynamicTestRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "emergencyBrakeDistanceM": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EmergencyBrakeDistanceM",
-            "rid": "ri.DynamicTestRecord.emergencyBrakeDistanceM",
             "status": {
               "type": "active"
             },
@@ -1493,36 +1652,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxAchievedSpeedKmh": {
+          "maxSpeedAchievedKmh": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MaxAchievedSpeedKmh",
-            "rid": "ri.DynamicTestRecord.maxAchievedSpeedKmh",
+            "displayName": "MaxSpeedAchievedKmh",
+            "rid": "ri.DynamicTestRecord.maxSpeedAchievedKmh",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rideQualityScore": {
+          "microPressureWaveKpa": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RideQualityScore",
-            "rid": "ri.DynamicTestRecord.rideQualityScore",
+            "displayName": "MicroPressureWaveKpa",
+            "rid": "ri.DynamicTestRecord.microPressureWaveKpa",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "testDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "TestDate",
-            "rid": "ri.DynamicTestRecord.testDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DynamicTestRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DynamicTestRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1587,29 +1758,19 @@
     "HomologationRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [
-        {
-          "apiName": "parentTrainset",
-          "cardinality": "ONE",
-          "displayName": "parentTrainset",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-submitted-for-homologation.HomologationRecord",
-          "objectTypeApiName": "TrainsetManufactureRecord",
-          "status": "ACTIVE"
-        }
-      ],
+      "linkTypes": [],
       "objectType": {
         "aliases": [],
         "apiName": "HomologationRecord",
         "datasources": [],
-        "description": "Record of the homologation (type-approval) process for a completed trainset, bundling all attestation records and regulatory submissions.",
+        "description": "Record for regulatory homologation certification including safety audit, emissions/acoustic compliance, and type-approval issuance.",
         "displayName": "Homologation Record",
         "icon": {
           "color": "#2D72D2",
@@ -1619,36 +1780,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "applicationDate": {
+          "acousticComplianceDb": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "ApplicationDate",
-            "rid": "ri.HomologationRecord.applicationDate",
+            "displayName": "AcousticComplianceDb",
+            "rid": "ri.HomologationRecord.acousticComplianceDb",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "certificationDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CertificationDate",
-            "rid": "ri.HomologationRecord.certificationDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.HomologationRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "certified": {
+          "certificationIssued": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Certified",
-            "rid": "ri.HomologationRecord.certified",
+            "displayName": "CertificationIssued",
+            "rid": "ri.HomologationRecord.certificationIssued",
             "status": {
               "type": "active"
             },
@@ -1673,6 +1834,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.HomologationRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "emissionsCompliant": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EmissionsCompliant",
+            "rid": "ri.HomologationRecord.emissionsCompliant",
             "status": {
               "type": "active"
             },
@@ -1715,24 +1888,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "homologationAuthority": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HomologationAuthority",
-            "rid": "ri.HomologationRecord.homologationAuthority",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.HomologationRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "homologationNumber": {
+          "regulatoryBody": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HomologationNumber",
-            "rid": "ri.HomologationRecord.homologationNumber",
+            "displayName": "RegulatoryBody",
+            "rid": "ri.HomologationRecord.regulatoryBody",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.HomologationRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "typeApprovalNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TypeApprovalNumber",
+            "rid": "ri.HomologationRecord.typeApprovalNumber",
             "status": {
               "type": "active"
             },
@@ -1762,18 +1959,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "validityPeriodYears": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ValidityPeriodYears",
-            "rid": "ri.HomologationRecord.validityPeriodYears",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.HomologationRecord",
@@ -1785,7 +1970,7 @@
     "TractionElectricalRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1794,11 +1979,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentTrainset",
+          "apiName": "trainsetRecord",
           "cardinality": "ONE",
-          "displayName": "parentTrainset",
+          "displayName": "trainsetRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-contains-traction.TractionElectricalRecord",
+          "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-includes-traction.TractionElectricalRecord",
           "objectTypeApiName": "TrainsetManufactureRecord",
           "status": "ACTIVE"
         }
@@ -1807,7 +1992,7 @@
         "aliases": [],
         "apiName": "TractionElectricalRecord",
         "datasources": [],
-        "description": "Record tracking the traction and electrical system integration including pantograph, main transformer, traction converters, and auxiliary equipment.",
+        "description": "Record for traction and electrical system integration including pantograph, main transformer, and inverter assembly.",
         "displayName": "Traction Electrical Record",
         "icon": {
           "color": "#2D72D2",
@@ -1817,6 +2002,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TractionElectricalRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1841,12 +2038,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "electricalIntegrationComplete": {
+          "electricalTestPassed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ElectricalIntegrationComplete",
-            "rid": "ri.TractionElectricalRecord.electricalIntegrationComplete",
+            "displayName": "ElectricalTestPassed",
+            "rid": "ri.TractionElectricalRecord.electricalTestPassed",
             "status": {
               "type": "active"
             },
@@ -1889,12 +2086,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hiPotTestPassed": {
+          "integrationComplete": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HiPotTestPassed",
-            "rid": "ri.TractionElectricalRecord.hiPotTestPassed",
+            "displayName": "IntegrationComplete",
+            "rid": "ri.TractionElectricalRecord.integrationComplete",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "inverterModuleCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "InverterModuleCount",
+            "rid": "ri.TractionElectricalRecord.inverterModuleCount",
             "status": {
               "type": "active"
             },
@@ -1913,6 +2122,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TractionElectricalRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "pantographType": {
             "dataType": {
               "type": "string"
@@ -1925,12 +2146,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tractionMotorCount": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TractionMotorCount",
-            "rid": "ri.TractionElectricalRecord.tractionMotorCount",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TractionElectricalRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1971,7 +2192,7 @@
     "TrainsetManufactureRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1999,7 +2220,7 @@
           "apiName": "tractionRecords",
           "cardinality": "MANY",
           "displayName": "tractionRecords",
-          "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-contains-traction.TractionElectricalRecord",
+          "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-includes-traction.TractionElectricalRecord",
           "objectTypeApiName": "TractionElectricalRecord",
           "status": "ACTIVE"
         },
@@ -2012,11 +2233,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "homologationRecords",
-          "cardinality": "MANY",
-          "displayName": "homologationRecords",
-          "linkTypeRid": "ri.TrainsetManufactureRecord.trainset-submitted-for-homologation.HomologationRecord",
-          "objectTypeApiName": "HomologationRecord",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yamabiko-trainset-manufacture-to-repository-anchor.TrainsetManufactureRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yamabiko-trainset-manufacture-to-canonical-parent.TrainsetManufactureRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -2024,7 +2255,7 @@
         "aliases": [],
         "apiName": "TrainsetManufactureRecord",
         "datasources": [],
-        "description": "Top-level record representing a complete high-speed rail trainset being manufactured, tracking its lifecycle from carbody fabrication through homologation.",
+        "description": "Top-level record tracking end-to-end manufacture of a Shinkansen-class trainset from carbody through homologation.",
         "displayName": "Trainset Manufacture Record",
         "icon": {
           "color": "#2D72D2",
@@ -2034,6 +2265,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TrainsetManufactureRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "carCount": {
             "dataType": {
               "type": "integer"
@@ -2118,18 +2361,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "homologationStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "HomologationStatus",
-            "rid": "ri.TrainsetManufactureRecord.homologationStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "manufactureComplete": {
             "dataType": {
               "type": "boolean"
@@ -2148,6 +2379,30 @@
             },
             "displayName": "ManufactureStartDate",
             "rid": "ri.TrainsetManufactureRecord.manufactureStartDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TrainsetManufactureRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TrainsetManufactureRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2196,54 +2451,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yamabikoTrainsetManufactureGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "yamabikoTrainsetManufactureGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.yamabiko-trainset-manufacture-to-repository-anchor.TrainsetManufactureRecord",
+          "objectTypeApiName": "TrainsetManufactureRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "yamabikoTrainsetManufactureDomainItems",
+          "cardinality": "MANY",
+          "displayName": "yamabikoTrainsetManufactureDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.yamabiko-trainset-manufacture-to-canonical-parent.TrainsetManufactureRecord",
+          "objectTypeApiName": "TrainsetManufactureRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiYamabiko",
-    "description": "Ontology for the end-to-end manufacturing pipeline of a Shinkansen-class high-speed rail trainset, covering carbody fabrication, bogie assembly, interior fitting, traction integration, final assembly,",
-    "displayName": "Yamabiko High-Speed Rail Manufacturing Ontology",
+    "description": "Governed ontology for high-speed rail trainset manufacturing orchestration covering carbody fabrication, bogie assembly, traction integration, dynamic testing, and homologation certification.",
+    "displayName": "Yamabiko Trainset Manufacture Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-yamabiko-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

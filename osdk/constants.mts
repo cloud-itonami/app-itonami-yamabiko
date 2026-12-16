@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-yamabiko" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-yamabiko-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.yamabikohighspeedrailmanufacturing" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.yamabikotrainsetmanufacture" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiYamabiko" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Yamabiko High-Speed Rail Manufacturing Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for the end-to-end manufacturing pipeline of a Shinkansen-class high-speed rail trainset, covering carbody fabrication, bogie assembly, interior fitting, traction integration, final assembly," as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/yamabiko-high-speed-rail-manufacturing-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Yamabiko Trainset Manufacture Ontology" as const;
+export const ONTOLOGY_SUMMARY = "Governed ontology for high-speed rail trainset manufacturing orchestration covering carbody fabrication, bogie assembly, traction integration, dynamic testing, and homologation certification." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "yamabikoTrainsetManufactureToRepositoryAnchor",
+    "fromObject": "TrainsetManufactureRecord",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "yamabikoTrainsetManufactureToCanonicalParent",
+    "fromObject": "TrainsetManufactureRecord",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
+export const SDK_PACKAGE_NAME = "@itonami/yamabiko-trainset-manufacture-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;

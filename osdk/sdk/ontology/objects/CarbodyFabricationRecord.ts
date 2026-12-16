@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TrainsetManufactureRecord } from './TrainsetManufactureRecord.js';
+import type { BogieAssemblyRecord } from './BogieAssemblyRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,31 +18,34 @@ import type {
 
 export namespace CarbodyFabricationRecord {
   export type PropertyKeys =
-    | 'carbodyWeightKg'
+    | 'canonicalTargetId'
     | 'carNumber'
     | 'createdAt'
+    | 'dimensionalToleranceMm'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'extrusionBatchId'
     | 'fabricationComplete'
-    | 'fabricationStartDate'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'weldSeamCount';
+    | 'weldQualityScore';
 
   export interface Links {
-    readonly parentTrainset: $SingleLinkAccessor<TrainsetManufactureRecord>;
+    readonly mountedBogies: BogieAssemblyRecord.ObjectSet;
+    readonly trainsetRecord: $SingleLinkAccessor<TrainsetManufactureRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CarbodyWeightKg'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly carbodyWeightKg: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +58,12 @@ export namespace CarbodyFabricationRecord {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DimensionalToleranceMm'
+     */
+    readonly dimensionalToleranceMm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +97,21 @@ export namespace CarbodyFabricationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FabricationStartDate'
-     */
-    readonly fabricationStartDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,9 +127,9 @@ export namespace CarbodyFabricationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'WeldSeamCount'
+     *   display name: 'WeldQualityScore'
      */
-    readonly weldSeamCount: $PropType['integer'] | undefined;
+    readonly weldQualityScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +160,7 @@ export interface CarbodyFabricationRecord extends $ObjectTypeDefinition {
     strictProps: CarbodyFabricationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CarbodyFabricationRecord';
-    description: 'Record tracking the fabrication of a friction-stir-welded extruded-aluminum carbody section for a trainset.';
+    description: 'Record for friction-stir-welded extruded-aluminum carbody fabrication including weld quality and dimensional tolerances.';
     displayName: 'Carbody Fabrication Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +169,14 @@ export interface CarbodyFabricationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentTrainset: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
+      mountedBogies: $ObjectMetadata.Link<BogieAssemblyRecord, true>;
+      trainsetRecord: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +185,9 @@ export interface CarbodyFabricationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CarbodyWeightKg'
+       *   display name: 'CanonicalTargetId'
        */
-      carbodyWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,6 +200,12 @@ export interface CarbodyFabricationRecord extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DimensionalToleranceMm'
+       */
+      dimensionalToleranceMm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +239,21 @@ export interface CarbodyFabricationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FabricationStartDate'
-       */
-      fabricationStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,9 +269,9 @@ export interface CarbodyFabricationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WeldSeamCount'
+       *   display name: 'WeldQualityScore'
        */
-      weldSeamCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      weldQualityScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.CarbodyFabricationRecord';
     status: 'ACTIVE';
