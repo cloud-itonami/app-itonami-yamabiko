@@ -17,12 +17,6 @@ export namespace completeBogieAssembly {
       nullable: true;
       type: 'boolean';
     };
-    assemblyStartDate: {
-      displayName: 'AssemblyStartDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     axleCount: {
       displayName: 'AxleCount';
       multiplicity: false;
@@ -33,6 +27,18 @@ export namespace completeBogieAssembly {
       displayName: 'BogieType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    brakeRiggingVerified: {
+      displayName: 'BrakeRiggingVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -65,17 +71,23 @@ export namespace completeBogieAssembly {
       nullable: false;
       type: 'string';
     };
-    staticLoadTestPassed: {
-      displayName: 'StaticLoadTestPassed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    suspensionSystem: {
-      displayName: 'SuspensionSystem';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    suspensionStiffnessNperMm: {
+      displayName: 'SuspensionStiffnessNperMm';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,16 +104,18 @@ export namespace completeBogieAssembly {
   };
 
   /**
-   * Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.
+   * Marks bogie assembly as complete after brake rigging verification and suspension tuning.
    */
   export interface Params {
     readonly assemblyComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly assemblyStartDate?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly axleCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly bogieType: ActionParam.PrimitiveType<'string'>;
+
+    readonly brakeRiggingVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,9 +127,11 @@ export namespace completeBogieAssembly {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly staticLoadTestPassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly suspensionSystem: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly suspensionStiffnessNperMm: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace completeBogieAssembly {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.
+     * Marks bogie assembly as complete after brake rigging verification and suspension tuning.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: completeBogieAssembly.Params,
@@ -140,30 +156,32 @@ export namespace completeBogieAssembly {
 }
 
 /**
- * Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.
+ * Marks bogie assembly as complete after brake rigging verification and suspension tuning.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"boolean">} [assemblyComplete]
- * @param {ActionParam.PrimitiveType<"timestamp">} [assemblyStartDate]
  * @param {ActionParam.PrimitiveType<"integer">} axleCount
  * @param {ActionParam.PrimitiveType<"string">} bogieType
+ * @param {ActionParam.PrimitiveType<"boolean">} [brakeRiggingVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [staticLoadTestPassed]
- * @param {ActionParam.PrimitiveType<"string">} suspensionSystem
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} suspensionStiffnessNperMm
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface completeBogieAssembly extends ActionDefinition<completeBogieAssembly.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'completeBogieAssembly';
-    description: 'Marks a bogie assembly record as complete after all sub-assemblies and static load testing have been verified.';
+    description: 'Marks bogie assembly as complete after brake rigging verification and suspension tuning.';
     displayName: 'Complete Bogie Assembly';
     modifiedEntities: {
       BogieAssemblyRecord: {

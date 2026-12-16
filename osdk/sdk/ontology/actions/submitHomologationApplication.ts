@@ -11,20 +11,20 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitHomologationApplication {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    applicationDate: {
-      displayName: 'ApplicationDate';
+    acousticComplianceDb: {
+      displayName: 'AcousticComplianceDb';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'double';
     };
-    certificationDate: {
-      displayName: 'CertificationDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
-    certified: {
-      displayName: 'Certified';
+    certificationIssued: {
+      displayName: 'CertificationIssued';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -39,6 +39,12 @@ export namespace submitHomologationApplication {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    emissionsCompliant: {
+      displayName: 'EmissionsCompliant';
+      multiplicity: false;
+      nullable: true;
       type: 'boolean';
     };
     entityId: {
@@ -59,16 +65,28 @@ export namespace submitHomologationApplication {
       nullable: false;
       type: 'string';
     };
-    homologationAuthority: {
-      displayName: 'HomologationAuthority';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    regulatoryBody: {
+      displayName: 'RegulatoryBody';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    homologationNumber: {
-      displayName: 'HomologationNumber';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    typeApprovalNumber: {
+      displayName: 'TypeApprovalNumber';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -83,27 +101,23 @@ export namespace submitHomologationApplication {
       nullable: false;
       type: 'string';
     };
-    validityPeriodYears: {
-      displayName: 'ValidityPeriodYears';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
   };
 
   /**
-   * Creates a homologation record and sets the applicationDate, bundling all required attestation records for regulatory submission.
+   * Submits the complete trainset package for regulatory type-approval review.
    */
   export interface Params {
-    readonly applicationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly acousticComplianceDb: ActionParam.PrimitiveType<'double'>;
 
-    readonly certificationDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly certified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly certificationIssued?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly emissionsCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -111,21 +125,23 @@ export namespace submitHomologationApplication {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly homologationAuthority: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly homologationNumber?: ActionParam.PrimitiveType<'string'> | null;
+    readonly regulatoryBody: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly typeApprovalNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validityPeriodYears?: ActionParam.PrimitiveType<'integer'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a homologation record and sets the applicationDate, bundling all required attestation records for regulatory submission.
+     * Submits the complete trainset package for regulatory type-approval review.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitHomologationApplication.Params,
@@ -140,30 +156,32 @@ export namespace submitHomologationApplication {
 }
 
 /**
- * Creates a homologation record and sets the applicationDate, bundling all required attestation records for regulatory submission.
+ * Submits the complete trainset package for regulatory type-approval review.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} applicationDate
- * @param {ActionParam.PrimitiveType<"timestamp">} certificationDate
- * @param {ActionParam.PrimitiveType<"boolean">} [certified]
+ * @param {ActionParam.PrimitiveType<"double">} acousticComplianceDb
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [certificationIssued]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"boolean">} [emissionsCompliant]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} homologationAuthority
- * @param {ActionParam.PrimitiveType<"string">} [homologationNumber]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} regulatoryBody
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} typeApprovalNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} [validityPeriodYears]
  */
 export interface submitHomologationApplication extends ActionDefinition<submitHomologationApplication.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitHomologationApplication';
-    description: 'Creates a homologation record and sets the applicationDate, bundling all required attestation records for regulatory submission.';
+    description: 'Submits the complete trainset package for regulatory type-approval review.';
     displayName: 'Submit Homologation Application';
     modifiedEntities: {
       HomologationRecord: {

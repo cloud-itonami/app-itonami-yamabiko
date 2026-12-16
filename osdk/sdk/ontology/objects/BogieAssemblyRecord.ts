@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TrainsetManufactureRecord } from './TrainsetManufactureRecord.js';
+import type { CarbodyFabricationRecord } from './CarbodyFabricationRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,21 +19,24 @@ import type {
 export namespace BogieAssemblyRecord {
   export type PropertyKeys =
     | 'assemblyComplete'
-    | 'assemblyStartDate'
     | 'axleCount'
     | 'bogieType'
+    | 'brakeRiggingVerified'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'staticLoadTestPassed'
-    | 'suspensionSystem'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'suspensionStiffnessNperMm'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentTrainset: $SingleLinkAccessor<TrainsetManufactureRecord>;
+    readonly carbodyRecord: $SingleLinkAccessor<CarbodyFabricationRecord>;
+    readonly trainsetRecord: $SingleLinkAccessor<TrainsetManufactureRecord>;
   }
 
   export interface Props {
@@ -45,12 +49,6 @@ export namespace BogieAssemblyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'AssemblyStartDate'
-     */
-    readonly assemblyStartDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'AxleCount'
      */
     readonly axleCount: $PropType['integer'] | undefined;
@@ -60,6 +58,18 @@ export namespace BogieAssemblyRecord {
      *   display name: 'BogieType'
      */
     readonly bogieType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BrakeRiggingVerified'
+     */
+    readonly brakeRiggingVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +103,21 @@ export namespace BogieAssemblyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'StaticLoadTestPassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly staticLoadTestPassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuspensionSystem'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly suspensionSystem: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SuspensionStiffnessNperMm'
+     */
+    readonly suspensionStiffnessNperMm: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +160,7 @@ export interface BogieAssemblyRecord extends $ObjectTypeDefinition {
     strictProps: BogieAssemblyRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BogieAssemblyRecord';
-    description: 'Record tracking the modular bogie assembly process including frame welding, axle mounting, and suspension integration.';
+    description: 'Record for modular bogie assembly including axle box, primary/secondary suspension, and brake rigging integration.';
     displayName: 'Bogie Assembly Record';
     icon: {
       type: 'blueprint';
@@ -153,13 +169,14 @@ export interface BogieAssemblyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentTrainset: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
+      carbodyRecord: $ObjectMetadata.Link<CarbodyFabricationRecord, false>;
+      trainsetRecord: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,12 +191,6 @@ export interface BogieAssemblyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssemblyStartDate'
-       */
-      assemblyStartDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'AxleCount'
        */
       axleCount: $PropertyDef<'integer', 'nullable', 'single'>;
@@ -189,6 +200,18 @@ export interface BogieAssemblyRecord extends $ObjectTypeDefinition {
        *   display name: 'BogieType'
        */
       bogieType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BrakeRiggingVerified'
+       */
+      brakeRiggingVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +245,21 @@ export interface BogieAssemblyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StaticLoadTestPassed'
+       *   display name: 'OntologyVerificationState'
        */
-      staticLoadTestPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuspensionSystem'
+       *   display name: 'RepositoryAnchorId'
        */
-      suspensionSystem: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SuspensionStiffnessNperMm'
+       */
+      suspensionStiffnessNperMm: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TrainsetManufactureRecord } from './TrainsetManufactureRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,43 +16,43 @@ import type {
 
 export namespace HomologationRecord {
   export type PropertyKeys =
-    | 'applicationDate'
-    | 'certificationDate'
-    | 'certified'
+    | 'acousticComplianceDb'
+    | 'canonicalTargetId'
+    | 'certificationIssued'
     | 'createdAt'
     | 'egressPermitted'
+    | 'emissionsCompliant'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'homologationAuthority'
-    | 'homologationNumber'
+    | 'ontologyVerificationState'
+    | 'regulatoryBody'
+    | 'repositoryAnchorId'
+    | 'typeApprovalNumber'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'validityPeriodYears';
+    | 'validationDigest';
 
-  export interface Links {
-    readonly parentTrainset: $SingleLinkAccessor<TrainsetManufactureRecord>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicationDate'
+     *   display name: 'AcousticComplianceDb'
      */
-    readonly applicationDate: $PropType['timestamp'] | undefined;
+    readonly acousticComplianceDb: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CertificationDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly certificationDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Certified'
+     *   display name: 'CertificationIssued'
      */
-    readonly certified: $PropType['boolean'] | undefined;
+    readonly certificationIssued: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -66,6 +65,12 @@ export namespace HomologationRecord {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EmissionsCompliant'
+     */
+    readonly emissionsCompliant: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -87,15 +92,27 @@ export namespace HomologationRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HomologationAuthority'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly homologationAuthority: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HomologationNumber'
+     *   display name: 'RegulatoryBody'
      */
-    readonly homologationNumber: $PropType['string'] | undefined;
+    readonly regulatoryBody: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TypeApprovalNumber'
+     */
+    readonly typeApprovalNumber: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,12 +125,6 @@ export namespace HomologationRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ValidityPeriodYears'
-     */
-    readonly validityPeriodYears: $PropType['integer'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -144,7 +155,7 @@ export interface HomologationRecord extends $ObjectTypeDefinition {
     strictProps: HomologationRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'HomologationRecord';
-    description: 'Record of the homologation (type-approval) process for a completed trainset, bundling all attestation records and regulatory submissions.';
+    description: 'Record for regulatory homologation certification including safety audit, emissions/acoustic compliance, and type-approval issuance.';
     displayName: 'Homologation Record';
     icon: {
       type: 'blueprint';
@@ -153,14 +164,12 @@ export interface HomologationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {
-      parentTrainset: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
-    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -168,21 +177,21 @@ export interface HomologationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicationDate'
+       *   display name: 'AcousticComplianceDb'
        */
-      applicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      acousticComplianceDb: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CertificationDate'
+       *   display name: 'CanonicalTargetId'
        */
-      certificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Certified'
+       *   display name: 'CertificationIssued'
        */
-      certified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      certificationIssued: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,6 +204,12 @@ export interface HomologationRecord extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EmissionsCompliant'
+       */
+      emissionsCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,15 +231,27 @@ export interface HomologationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HomologationAuthority'
+       *   display name: 'OntologyVerificationState'
        */
-      homologationAuthority: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HomologationNumber'
+       *   display name: 'RegulatoryBody'
        */
-      homologationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      regulatoryBody: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TypeApprovalNumber'
+       */
+      typeApprovalNumber: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,12 +264,6 @@ export interface HomologationRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ValidityPeriodYears'
-       */
-      validityPeriodYears: $PropertyDef<'integer', 'nullable', 'single'>;
     };
     rid: 'ri.HomologationRecord';
     status: 'ACTIVE';

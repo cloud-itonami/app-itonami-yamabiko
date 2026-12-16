@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifyTrainset {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     carCount: {
       displayName: 'CarCount';
       multiplicity: false;
@@ -53,12 +59,6 @@ export namespace certifyTrainset {
       nullable: false;
       type: 'string';
     };
-    homologationStatus: {
-      displayName: 'HomologationStatus';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     manufactureComplete: {
       displayName: 'ManufactureComplete';
       multiplicity: false;
@@ -70,6 +70,18 @@ export namespace certifyTrainset {
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     trainsetDesignation: {
       displayName: 'TrainsetDesignation';
@@ -92,9 +104,11 @@ export namespace certifyTrainset {
   };
 
   /**
-   * Marks the trainset manufacture record as complete and updates homologationStatus to certified once all stages and tests are verified.
+   * Issues final certification marking the trainset as homologated and ready for revenue service.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly carCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -109,11 +123,13 @@ export namespace certifyTrainset {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly homologationStatus?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly manufactureComplete?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly manufactureStartDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly trainsetDesignation: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +141,7 @@ export namespace certifyTrainset {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks the trainset manufacture record as complete and updates homologationStatus to certified once all stages and tests are verified.
+     * Issues final certification marking the trainset as homologated and ready for revenue service.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyTrainset.Params,
@@ -140,12 +156,13 @@ export namespace certifyTrainset {
 }
 
 /**
- * Marks the trainset manufacture record as complete and updates homologationStatus to certified once all stages and tests are verified.
+ * Issues final certification marking the trainset as homologated and ready for revenue service.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"integer">} carCount
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} designSpeedKmh
@@ -153,9 +170,10 @@ export namespace certifyTrainset {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [homologationStatus]
  * @param {ActionParam.PrimitiveType<"boolean">} [manufactureComplete]
  * @param {ActionParam.PrimitiveType<"timestamp">} [manufactureStartDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} trainsetDesignation
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +181,7 @@ export namespace certifyTrainset {
 export interface certifyTrainset extends ActionDefinition<certifyTrainset.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyTrainset';
-    description: 'Marks the trainset manufacture record as complete and updates homologationStatus to certified once all stages and tests are verified.';
+    description: 'Issues final certification marking the trainset as homologated and ready for revenue service.';
     displayName: 'Certify Trainset';
     modifiedEntities: {
       TrainsetManufactureRecord: {

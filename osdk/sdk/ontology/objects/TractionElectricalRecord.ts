@@ -17,24 +17,33 @@ import type {
 
 export namespace TractionElectricalRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'electricalIntegrationComplete'
+    | 'electricalTestPassed'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hiPotTestPassed'
+    | 'integrationComplete'
+    | 'inverterModuleCount'
     | 'mainTransformerKva'
+    | 'ontologyVerificationState'
     | 'pantographType'
-    | 'tractionMotorCount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentTrainset: $SingleLinkAccessor<TrainsetManufactureRecord>;
+    readonly trainsetRecord: $SingleLinkAccessor<TrainsetManufactureRecord>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +59,9 @@ export namespace TractionElectricalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ElectricalIntegrationComplete'
+     *   display name: 'ElectricalTestPassed'
      */
-    readonly electricalIntegrationComplete: $PropType['boolean'] | undefined;
+    readonly electricalTestPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +83,15 @@ export namespace TractionElectricalRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HiPotTestPassed'
+     *   display name: 'IntegrationComplete'
      */
-    readonly hiPotTestPassed: $PropType['boolean'] | undefined;
+    readonly integrationComplete: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InverterModuleCount'
+     */
+    readonly inverterModuleCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace TractionElectricalRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PantographType'
      */
     readonly pantographType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TractionMotorCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly tractionMotorCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface TractionElectricalRecord extends $ObjectTypeDefinition {
     strictProps: TractionElectricalRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TractionElectricalRecord';
-    description: 'Record tracking the traction and electrical system integration including pantograph, main transformer, traction converters, and auxiliary equipment.';
+    description: 'Record for traction and electrical system integration including pantograph, main transformer, and inverter assembly.';
     displayName: 'Traction Electrical Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface TractionElectricalRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentTrainset: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
+      trainsetRecord: $ObjectMetadata.Link<TrainsetManufactureRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +200,9 @@ export interface TractionElectricalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ElectricalIntegrationComplete'
+       *   display name: 'ElectricalTestPassed'
        */
-      electricalIntegrationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      electricalTestPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +224,15 @@ export interface TractionElectricalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HiPotTestPassed'
+       *   display name: 'IntegrationComplete'
        */
-      hiPotTestPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      integrationComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InverterModuleCount'
+       */
+      inverterModuleCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface TractionElectricalRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PantographType'
        */
       pantographType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TractionMotorCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      tractionMotorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
